@@ -1,0 +1,20 @@
+{
+  "name": "ksp-jet-testbench",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "forwardPorts": [50000, 50001],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python","ms-toolsai.jupyter","ms-azuretools.vscode-docker"]
+    }
+  },
+  "postCreateCommand": "python -m ipykernel install --user --name ksp-jet-testbench --display-name \"Python (ksp-jet-testbench)\" || true",
+  "remoteEnv": {
+    "KRPC_HOST": "host.docker.internal",
+    "KRPC_RPC_PORT": "50000",
+    "KRPC_STREAM_PORT": "50001"
+  }
+}

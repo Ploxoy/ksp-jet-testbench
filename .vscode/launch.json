@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "static_steps",
+            "type": "python",
+            "request": "launch",
+            "module": "src.experiments.static_steps",
+            "args": [
+                "--outfile",
+                "data/raw/static_steps_debug.csv"
+            ],
+            "env": {
+                "KRPC_HOST": "127.0.0.1",
+                "KRPC_RPC_PORT": "50000",
+                "KRPC_STREAM_PORT": "50001"
+            }
+        },
+        {
+            "name": "Python Package: kerbal",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "kerbal"
+        }
+    ]
+}

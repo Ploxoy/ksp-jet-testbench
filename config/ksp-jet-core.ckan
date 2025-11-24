@@ -1,0 +1,15 @@
+{
+  "spec_version": "v1.16",
+  "identifier": "ksp-jet-core",
+  "name": "KSP Jet Testbench — Core",
+  "abstract": "Core pack: kRPC (remote API), MechJeb2 (autopilot), Kerbal Engineer Redux (HUD/telemetry).",
+  "license": "unknown",
+  "kind": "metapackage",
+  "version": "1.0.0",
+  "ksp_version": "1.12.5",
+  "depends": [
+    { "name": "kRPC" },
+    { "name": "MechJeb2" },
+    { "name": "KerbalEngineerRedux" }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+    "spec_version": "v1.6",
+    "identifier": "installed-portable",
+    "name": "installed-portable",
+    "abstract": "A list of modules installed on the portable KSP instance",
+    "author": "pisem",
+    "version": "2025.11.10.10.53.59",
+    "ksp_version_min": "1.8",
+    "ksp_version_max": "1.12",
+    "license": "unknown",
+    "depends": [
+        {
+            "name": "MechJeb2",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "RP-1",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "Scatterer-config",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "RP-1-ExpressInstall",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "RP-1-ExpressInstall-Graphics-High",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "KerbalEngineerRedux",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "kOS-KerbalEngineer",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "kRPC",
+            "suppress_recommendations": true
+        },
+        {
+            "name": "ModularComputerPackageRevived",
+            "suppress_recommendations": true
+        }
+    ],
+    "release_date": "2025-11-10T10:53:59.1405859Z",
+    "kind": "metapackage"
+}

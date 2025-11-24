@@ -1,0 +1,18 @@
+{
+  "spec_version": "v1.16",
+  "identifier": "ksp-jet-realism",
+  "name": "KSP Jet Testbench — Realism Stack",
+  "abstract": "Realistic jet/prop physics: AJE + SolverEngines, RealFuels (+ Stock configs), FAR (+ MFI).",
+  "license": "unknown",
+  "kind": "metapackage",
+  "version": "1.0.0",
+  "ksp_version": "1.12.5",
+  "depends": [
+    { "name": "AdvancedJetEngine" },
+    { "name": "SolverEngines" },
+    { "name": "RealFuels" },
+    { "name": "RealFuels-Stock" },
+    { "name": "FerramAerospaceResearch" },
+    { "name": "ModularFlightIntegrator" }
+  ]
+}

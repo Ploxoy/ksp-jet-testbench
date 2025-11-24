@@ -1,0 +1,41 @@
+{
+  "_comment": "Static test scenario: idle warm-up -> ramp in steps -> dither around steady -> short steady -> optional force hold.",
+  "engine_tag": "engine",
+  "fuel_tag": "part1",
+  "intake_tag": "part2",
+  "rpm_reference": 13820,
+  "sample_hz": 10,
+  "write_hz": 2,
+  "pre_start_seconds": 2.0,
+  "phases": {
+    "force_start": 30,
+    "idle":   15,
+    "ramp":   60,
+    "dither": 30,
+    "steady": 15,
+    "force":  10
+  },
+  "_comment_phases": "Ramp will be split into steps based on write_hz (steps = ramp*write_hz/10). Force is optional max-throttle hold; force_start runs before idle.",
+  "targets": {
+    "idle_throttle":   0.08,
+    "steady_throttle": 0.85,
+    "dither_amp":      0.05,
+    "dither_rate_hz":  1.0,
+    "force_throttle":  1.0,
+    "force_start_throttle": 1.0
+  },
+  "_comment_targets": "force_throttle is used only if phases.force > 0; force_start_throttle used if phases.force_start > 0; dither settings control the final oscillation.",
+  "engine_module_fields": [
+    {"name": "engine_internal_temp_K", "module_contains": "AJEJet", "field": "Eng. Internal Temp"},
+    {"name": "exhaust_temp_K",         "module_contains": "AJEJet", "field": "Exhaust Temperature"},
+    {"name": "core_mass_flow_kg_s",    "module_contains": "AJEJet", "field": "Core Mass Flow"},
+    {"name": "total_mass_flow_kg_s",   "module_contains": "AJEJet", "field": "Total Mass Flow"},
+    {"name": "compression_ratio",      "module_contains": "AJEJet", "field": "Compression Ratio"},
+    {"name": "pt1_kPa", "module_contains": "AJEJet", "field": "Pt1"},
+    {"name": "pt2_kPa", "module_contains": "AJEJet", "field": "Pt2"},
+    {"name": "pt3_kPa", "module_contains": "AJEJet", "field": "Pt3"},
+    {"name": "pt4_kPa", "module_contains": "AJEJet", "field": "Pt4"},
+    {"name": "engine_spool_pct",       "module_contains": "AJEJet", "field": "Core Spool"}
+  ],
+  "safety": { "max_temp_K": 1600, "max_thrust_N": 200000 }
+}

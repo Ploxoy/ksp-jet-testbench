@@ -1,0 +1,160 @@
+# Lean telemetry manifest: only critical channels are logged; everything else moves to analysis.
+defaults:
+  sample_hz: 10
+  write_hz: 2
+  sources:
+    flight: kRPC Vessel.flight(surface frame)
+    engine: kRPC Engine module on tagged part
+    part: kRPC Part reference for the engine
+    module:AJEJet: AJE module fields bound via TelemetryLogger._prepare_engine_fields
+    internal: Values the logger computes locally (timebase & phase)
+    computed: Downstream analytics / notebooks
+
+channels:
+  - name: t_s
+    source: internal
+    units: s
+    purpose: Relative time since logger start
+    frequency: sample_hz
+    log: true
+  - name: t_abs_s
+    source: internal
+    units: s
+    purpose: Absolute monotonic seconds since session start
+    frequency: sample_hz
+    log: true
+  - name: phase_time_s
+    source: internal
+    units: s
+    purpose: Time elapsed since the current scripted phase began
+    frequency: sample_hz
+    log: true
+  - name: phase
+    source: internal
+    units: dimensionless
+    purpose: Phase label (idle/ramp/dither/steady/...)
+    frequency: write_hz
+    log: true
+
+  - name: throttle
+    source: vessel.control
+    units: fraction
+    purpose: Commanded throttle
+    frequency: sample_hz
+    log: true
+  - name: thrust_N
+    source: engine
+    units: N
+    purpose: Instantaneous net thrust
+    frequency: sample_hz
+    log: true
+
+  - name: fuel_flow_kg_s
+    source: engine
+    units: kg/s
+    purpose: Engine-reported fuel mass flow (primary)
+    frequency: sample_hz
+    log: true
+  - name: fuel_flow_kg_s_alt
+    source: resources
+    units: kg/s
+    purpose: Delta-based proxy fuel flow (fallback)
+    frequency: sample_hz
+    log: true
+
+  - name: eng_part_temp_K
+    source: part
+    units: K
+    purpose: Engine part core temperature (safety reference)
+    frequency: sample_hz
+    log: true
+  - name: eng_part_skin_temp_K
+    source: part
+    units: K
+    purpose: Engine part skin temperature (safety reference)
+    frequency: sample_hz
+    log: true
+  - name: engine_internal_temp_K
+    source: module:AJEJet
+    units: K
+    purpose: Gas-path/internal temperature (primary hot-path channel)
+    frequency: sample_hz
+    log: true
+  - name: exhaust_temp_K
+    source: module:AJEJet
+    units: K
+    purpose: Nozzle exhaust/plume temperature
+    frequency: sample_hz
+    log: true
+
+  - name: compression_ratio
+    source: module:AJEJet
+    units: ratio
+    purpose: Compressor pressure ratio diagnostic
+    frequency: sample_hz
+    log: true
+  - name: pt1_kPa
+    source: module:AJEJet
+    units: kPa
+    purpose: Station Pt1 pressure
+    frequency: sample_hz
+    log: true
+  - name: pt2_kPa
+    source: module:AJEJet
+    units: kPa
+    purpose: Station Pt2 pressure
+    frequency: sample_hz
+    log: true
+  - name: pt3_kPa
+    source: module:AJEJet
+    units: kPa
+    purpose: Station Pt3 pressure
+    frequency: sample_hz
+    log: true
+  - name: pt4_kPa
+    source: module:AJEJet
+    units: kPa
+    purpose: Station Pt4 pressure
+    frequency: sample_hz
+    log: true
+  - name: engine_spool_pct
+    source: module:AJEJet
+    units: %
+    purpose: Core spool percentage (later converted to RPM estimate)
+    frequency: sample_hz
+    log: true
+
+  - name: core_mass_flow_kg_s
+    source: module:AJEJet
+    units: kg/s
+    purpose: Core mass flow reported by AJE (used as TSFC proxy when direct fuel flow is unavailable).
+    frequency: sample_hz
+    log: true
+  - name: total_mass_flow_kg_s
+    source: module:AJEJet
+    units: kg/s
+    purpose: Total engine mass flow (core + bypass), optional alternative TSFC proxy.
+    frequency: sample_hz
+    log: true
+
+computed:
+  - name: fuel_gps
+    units: kg/s
+    purpose: Unified fuel-flow proxy for TSFC (prefers engine flow, then resource delta, then AJE core mass flow)
+    requires: [fuel_flow_kg_s, fuel_flow_kg_s_alt, core_mass_flow_kg_s]
+  - name: tsfc_kgps_per_kN
+    units: kg/(kN*s)
+    purpose: Thrust specific fuel consumption proxy
+    requires: [thrust_N, fuel_gps]
+  - name: eff_proxy
+    units: N/(kg/s)
+    purpose: Thrust/fuel efficiency proxy
+    requires: [thrust_N, fuel_gps]
+  - name: engine_rpm_est
+    units: RPM
+    purpose: Estimated shaft RPM from spool percentage
+    requires: [engine_spool_pct]
+
+notes:
+  - Все остальные каналы (Mach, p_static, air_flow, alt, т.д.) временно отключены, чтобы CSV оставался минимальным и легче инспектировался.
+  - При необходимости добавить новый канал — отметь его `log: true` здесь, затем обнови `config/static_test.json` и `TelemetryLogger`.
