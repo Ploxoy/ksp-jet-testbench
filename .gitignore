@@ -216,3 +216,5 @@ plots/
 .plots/
 reports/*.pdf
 .env
+.vscode
+.github
